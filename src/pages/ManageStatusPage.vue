@@ -119,11 +119,11 @@ export default {
 .item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-2);
     text-decoration: none;
     border-radius: var(--radius-lg);
     transition: all ease-in-out 0.15s;
-    padding: 10px;
+    padding: var(--space-3);
 
     &:hover {
         background-color: $highlight-white;
@@ -134,10 +134,10 @@ export default {
     }
 
     &.active {
-        background-color: #cdf8f4;
+        background-color: var(--bg-selected);
     }
 
-    $logo-width: 70px;
+    $logo-width: 48px;
 
     .logo {
         width: $logo-width;
@@ -152,7 +152,7 @@ export default {
 
         .title {
             font-weight: 600;
-            font-size: 20px;
+            font: var(--text-h3);
         }
 
         .slug {
@@ -192,7 +192,7 @@ export default {
             visibility: visible;
 
             .btn {
-                padding: 10px;
+                padding: var(--space-3);
             }
 
             span {

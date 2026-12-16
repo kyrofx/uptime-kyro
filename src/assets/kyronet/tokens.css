@@ -1,56 +1,27 @@
-/* KyroNET design tokens. Generated from the design system's tokens.json. Dark is the default theme. */
-@font-face { font-family: "Geist"; src: url("./fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url("./fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* KyroNET — generated from tokens.json */
 :root, [data-theme="dark"] {
-  --bg: #0a0a0a;
-  --bg-raised: #141414;
-  --bg-inset: #000000;
-  --bg-hover: #1c1c1c;
-  --bg-selected: #262626;
-  --border: #2a2a2a;
-  --border-strong: #6b6b6b;
-  --text: #f5f5f5;
-  --text-muted: #a3a3a3;
-  --text-subtle: #8c8c8c;
-  --accent: #ff4500;
-  --accent-hover: #ff6a33;
-  --accent-text: #ff5a1f;
-  --accent-subtle: #2b1107;
-  --on-accent: #0a0a0a;
-  --focus: #ff4500;
-  --success: #2ec4a6;
-  --warning: #f2c230;
-  --danger: #ff6b81;
-  --danger-hover: #ff8a9b;
-  --on-danger: #0a0a0a;
-  --info: #6cb6ff;
-  --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
-  --radius-none: 0;
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-full: 9999px;
-  --control-sm: 24px;
-  --control-md: 32px;
-  --control-lg: 40px;
-  --row: 36px;
-  --icon: 16px;
-  --stroke: 1px;
-  --stroke-strong: 2px;
-  --sidebar: 240px;
-  --content: 1200px;
-  --measure: 640px;
-  color-scheme: dark;
+  --bg: #0a0a0a; /* Page ground. The default surface for every screen. */
+  --bg-raised: #141414; /* Panels, sidebars, table headers, dialogs. One step off bg, always paired with a border hairline. */
+  --bg-inset: #000000; /* Wells that sit below the page: code blocks, input fields, empty states. */
+  --bg-hover: #1c1c1c; /* Hover fill for rows, menu items and quiet buttons. */
+  --bg-selected: #262626; /* Pressed and selected fill: the active nav item, a selected row, a toggled button. */
+  --border: #2a2a2a; /* Hairline rules that divide content: table rows, section rules, panel edges. Decorative, so it never carries meaning alone. */
+  --border-strong: #6b6b6b; /* Edges of interactive controls (inputs, checkboxes, outlined buttons). Holds 3:1 on bg, bg-raised, bg-inset and bg-hover. */
+  --text: #f5f5f5; /* Headings and body copy on every bg-* surface. Also the fill of the solid neutral button, with bg as its label color. */
+  --text-muted: #a3a3a3; /* Secondary copy, mono labels, table headers, on every bg-* surface. */
+  --text-subtle: #8c8c8c; /* Placeholders, timestamps, disabled labels. On bg, bg-raised, bg-inset and bg-hover only; not on bg-selected. */
+  --accent: #ff4500; /* The logo orange. Fill of the one primary action per view, the active-tab rule, selection marks. As a fill or mark it holds 3:1 on bg and bg-raised in both themes. Never body text in the light theme; use accent-text. */
+  --accent-hover: #ff6a33; /* Hover state of an accent fill. */
+  --accent-text: #ff5a1f; /* Orange as text: links in running copy, the active nav label. On bg, bg-raised, bg-hover, bg-selected and accent-subtle. */
+  --accent-subtle: #2b1107; /* Tinted ground behind an accent-text label, such as a highlighted badge or a callout. */
+  --on-accent: #0a0a0a; /* Label and icon color on accent and accent-hover fills. Near-black in both themes; white on the orange misses 4.5:1. */
+  --focus: #ff4500; /* Focus ring: a solid 2px outline with a 2px offset. Holds 3:1 on every bg-* surface. */
+  --success: #2ec4a6; /* Success status as text or a dot on bg, bg-raised and bg-hover. Always next to a word. Teal, so it stays apart from danger without relying on red versus green. */
+  --warning: #f2c230; /* Warning status as text or a dot on bg, bg-raised and bg-hover. Always next to a word. */
+  --danger: #ff6b81; /* Error and destructive status as text or a dot on bg, bg-raised and bg-hover. Always next to a word. Rose, so it never reads as the accent orange. */
+  --danger-hover: #ff8a9b; /* Hover state of the solid danger button. */
+  --on-danger: #0a0a0a; /* Label and icon color on a danger or danger-hover fill. Only the solid danger button inside a confirm dialog uses it. */
+  --info: #6cb6ff; /* Neutral information status as text or a dot on bg, bg-raised and bg-hover. Always next to a word. */
 }
 [data-theme="light"] {
   --bg: #ffffff;
@@ -75,5 +46,142 @@
   --danger-hover: #9c0f27;
   --on-danger: #ffffff;
   --info: #0b5cad;
-  color-scheme: light;
+}
+:root {
+  --space-1: 4px; /* Gap between an icon and its label; padding inside badges. */
+  --space-2: 8px; /* Gap between related controls; vertical padding of table cells. */
+  --space-3: 12px; /* Horizontal padding of buttons, inputs and table cells. */
+  --space-4: 16px; /* Panel and card padding; gap between form fields; page gutter on phones. */
+  --space-6: 24px; /* Gap between panels; page gutter on desktop; dialog padding. */
+  --space-8: 32px; /* Gap between sections of a page. */
+  --space-12: 48px; /* Space above an h1 and between major page regions. */
+  --space-16: 64px; /* Top and bottom padding of customer-facing page sections. */
+  --space-24: 96px; /* Whitespace around a display heading. */
+  --radius-none: 0; /* Full-bleed structure only: the sidebar, top bars, table rows and anything that touches the edge of the window. */
+  --radius-sm: 2px; /* Marks under 20px: checkboxes, badges, inline code, chart bars. */
+  --radius-md: 4px; /* The default for controls: buttons, inputs, selects, menus and tooltips. */
+  --radius-lg: 6px; /* Containers: panels, stat groups, dialogs and images. */
+  --radius-full: 9999px; /* Status dots, avatars, toggle thumbs. Never on buttons or panels. */
+  --control-sm: 24px; /* Height of inline controls inside table rows and toolbars. */
+  --control-md: 32px; /* Default height of buttons, inputs and selects. */
+  --control-lg: 40px; /* Height of the main call to action on customer-facing pages and of touch targets on phones. */
+  --row: 36px; /* Height of a table row and a menu item. */
+  --icon: 16px; /* Icon box inside controls and rows. */
+  --stroke: 1px; /* Width of every hairline rule and control border. */
+  --stroke-strong: 2px; /* Width of the focus ring, the active-tab rule and the rule under an h1. */
+  --sidebar: 240px; /* Width of the app sidebar. */
+  --content: 1200px; /* Maximum width of page content. */
+  --measure: 640px; /* Maximum width of a paragraph or a single-column form. */
+  --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --text-display: 600 72px/0.95 var(--font-sans); /* One oversized line per page at most: landing heroes, empty states, the number on a stat page. */
+  --text-h1: 600 40px/44px var(--font-sans); /* Page title. One per screen. */
+  --text-h2: 600 24px/30px var(--font-sans); /* Section title inside a page. */
+  --text-h3: 600 16px/22px var(--font-sans); /* Panel, dialog and card titles. */
+  --text-lead: 400 16px/24px var(--font-sans); /* Intro paragraph under an h1, and body copy on customer-facing pages. */
+  --text-body: 400 14px/20px var(--font-sans); /* Default interface text: paragraphs, form values, table cells, buttons. */
+  --text-body-strong: 500 14px/20px var(--font-sans); /* Button labels, emphasized cells, the selected item in a list. */
+  --text-field-label: 500 13px/18px var(--font-sans); /* Form field labels on sign-in, consent and customer-facing forms. Sentence case, in text. Internal settings forms keep label. */
+  --text-small: 400 13px/18px var(--font-sans); /* Help text, captions, dense table cells. */
+  --text-label: 500 11px/16px var(--font-mono); /* Small uppercase labels: table headers, field labels, section markers, badges. Set in text-muted and write the text in capitals. */
+  --text-data: 400 13px/18px var(--font-mono); /* Numbers, IDs, timestamps and units in tables and stat rows, so columns align. */
+  --text-code: 400 13px/20px var(--font-mono); /* Inline code, code blocks, terminal output, keyboard shortcuts. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.field-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.data {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }

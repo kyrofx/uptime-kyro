@@ -13,8 +13,15 @@
         </div>
 
         <div :class="{ 'kn-shell': showSidebar }">
-            <!-- Desktop sidebar -->
-            <aside v-if="showSidebar" class="kn-sidebar app-sidebar">
+            <!-- Navigation and mobile drawer -->
+            <aside
+                v-if="showSidebar"
+                id="app-nav"
+                class="kn-sidebar kn-drawer app-sidebar"
+                :class="{ 'is-open': drawer }"
+                @keydown.esc="closeDrawer"
+                @click="drawer = false"
+            >
                 <router-link to="/dashboard" class="kn-brand app-brand">
                     <BrandMark />
                     {{ $t("Status") }}
@@ -24,6 +31,8 @@
                     <router-link to="/dashboard" :class="{ 'is-active': isDashboardRoute }">
                         {{ $t("Dashboard") }}
                     </router-link>
+                    <router-link v-if="$root.isMobile" to="/list">{{ $t("List") }}</router-link>
+                    <router-link v-if="$root.isMobile" to="/add">{{ $t("Add New Monitor") }}</router-link>
                     <router-link to="/manage-status-page" :class="{ 'is-active': isRoute('status-page') }">
                         {{ $t("Status Pages") }}
                     </router-link>
@@ -33,6 +42,7 @@
                     <router-link to="/settings/general" :class="{ 'is-active': isRoute('settings') }">
                         {{ $t("Settings") }}
                     </router-link>
+                    <a v-if="uvpURL" :href="uvpURL" target="_blank" rel="noopener noreferrer">UVP ↗</a>
                     <a href="https://github.com/louislam/uptime-kuma/wiki" target="_blank" rel="noopener">
                         {{ $t("Help") }}
                     </a>
@@ -58,10 +68,22 @@
                     </button>
                 </div>
             </aside>
+            <div v-if="showSidebar" class="kn-drawer-scrim" @click="closeDrawer" />
 
             <div class="app-content">
                 <!-- Mobile header -->
-                <header v-if="$root.loggedIn && $root.isMobile" class="kn-topbar app-bar">
+                <header v-if="$root.loggedIn" class="kn-topbar app-bar">
+                    <button
+                        ref="menuButton"
+                        type="button"
+                        class="kn-btn kn-btn-quiet kn-menu-btn"
+                        aria-label="Menu"
+                        aria-controls="app-nav"
+                        :aria-expanded="drawer"
+                        @click="openDrawer"
+                    >
+                        <img src="/kyro-menu.svg" width="16" height="16" alt="" />
+                    </button>
                     <router-link to="/dashboard" class="kn-brand app-brand">
                         <BrandMark />
                         {{ $t("Status") }}
@@ -74,30 +96,6 @@
                 </main>
             </div>
         </div>
-
-        <!-- Mobile Only -->
-        <div v-if="$root.isMobile" style="width: 100%; height: calc(60px + env(safe-area-inset-bottom))" />
-        <nav v-if="$root.isMobile && $root.loggedIn" class="bottom-nav">
-            <router-link to="/dashboard" class="nav-link">
-                <div><font-awesome-icon icon="tachometer-alt" /></div>
-                {{ $t("Home") }}
-            </router-link>
-
-            <router-link to="/list" class="nav-link">
-                <div><font-awesome-icon icon="list" /></div>
-                {{ $t("List") }}
-            </router-link>
-
-            <router-link to="/add" class="nav-link">
-                <div><font-awesome-icon icon="plus" /></div>
-                {{ $t("Add") }}
-            </router-link>
-
-            <router-link to="/settings" class="nav-link">
-                <div><font-awesome-icon icon="cog" /></div>
-                {{ $t("Settings") }}
-            </router-link>
-        </nav>
 
         <button
             v-if="numActiveToasts != 0"
@@ -125,6 +123,8 @@ export default {
 
     data() {
         return {
+            drawer: false,
+            uvpURL: import.meta.env.VITE_UVP_URL || "https://uvp.kyro.cat/",
             toastContainer: null,
             numActiveToasts: 0,
             toastContainerObserver: null,
@@ -133,7 +133,7 @@ export default {
 
     computed: {
         showSidebar() {
-            return this.$root.loggedIn && !this.$root.isMobile;
+            return this.$root.loggedIn;
         },
 
         isDashboardRoute() {
@@ -183,6 +183,22 @@ export default {
 
     methods: {
         /**
+         * Open the narrow-screen navigation.
+         * @returns {void}
+         */
+        openDrawer() {
+            this.drawer = true;
+            this.$nextTick(() => document.querySelector("#app-nav a")?.focus());
+        },
+        /**
+         * Return focus to the navigation toggle.
+         * @returns {void}
+         */
+        closeDrawer() {
+            this.drawer = false;
+            this.$refs.menuButton?.focus();
+        },
+        /**
          * Whether the current route belongs to a section of the sidebar
          * @param {string} name Part of the route path
          * @returns {boolean} True if the nav item is the active one
@@ -204,8 +220,11 @@ export default {
 
 <style lang="scss" scoped>
 .app-sidebar {
-    position: sticky;
-    top: 0;
+    @media (min-width: 1024px) {
+        position: sticky;
+        top: 0;
+    }
+
     height: 100vh;
     overflow-y: auto;
 }
@@ -241,11 +260,15 @@ export default {
 }
 
 .app-main {
+    max-width: var(--content);
     padding: var(--space-8) var(--space-6) var(--space-12);
 }
 
 .app-bar {
-    padding: 0;
+    @media (min-width: 1024px) {
+        display: none;
+    }
+    padding: 0 var(--space-4);
 
     .app-brand {
         border-bottom: 0;
@@ -253,45 +276,7 @@ export default {
 }
 
 .mobile .app-main {
-    padding: var(--space-4) 0 var(--space-8);
-}
-
-.bottom-nav {
-    z-index: 1000;
-    position: fixed;
-    bottom: 0;
-    height: calc(60px + env(safe-area-inset-bottom));
-    width: 100%;
-    left: 0;
-    background-color: var(--bg-raised);
-    border-top: var(--stroke) solid var(--border);
-    text-align: center;
-    white-space: nowrap;
-    padding: 0 10px env(safe-area-inset-bottom);
-
-    a {
-        text-align: center;
-        width: 25%;
-        display: inline-block;
-        height: 100%;
-        padding: 10px 10px 0;
-        font-size: 13px;
-        color: var(--text-muted);
-        overflow: hidden;
-        text-decoration: none;
-        border-top: var(--stroke-strong) solid transparent;
-
-        &.router-link-exact-active,
-        &.active {
-            color: var(--text);
-            font-weight: 500;
-            border-top-color: var(--accent);
-        }
-
-        div {
-            font-size: 16px;
-        }
-    }
+    padding: var(--space-4) var(--space-4) var(--space-8);
 }
 
 .lost-connection {

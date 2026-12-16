@@ -1,10 +1,10 @@
 <template>
-    <div v-if="ready" class="form-container">
+    <div v-if="ready" class="kn-auth">
         <div class="form">
-            <form @submit.prevent="submit">
-                <div>
-                    <object width="64" height="64" data="/icon.svg" />
-                    <div style="font-size: 28px; font-weight: bold; margin-top: 5px">Uptime Kuma</div>
+            <form class="kn-auth-panel" @submit.prevent="submit">
+                <div class="kn-brand">
+                    <BrandMark />
+                    {{ $t("Status") }}
                 </div>
 
                 <p class="mt-3">
@@ -60,7 +60,7 @@
                 </div>
 
                 <button
-                    class="w-100 btn btn-primary mt-3"
+                    class="w-100 kn-btn kn-btn-lg kn-btn-primary mt-3"
                     type="submit"
                     :disabled="processing"
                     data-cy="submit-setup-form"
@@ -73,10 +73,12 @@
 </template>
 
 <script>
+import BrandMark from "../components/BrandMark.vue";
 import { checkFetch } from "../util";
 import { authClient, baseURL, login } from "../auth-client";
 
 export default {
+    components: { BrandMark },
     data() {
         return {
             ready: false,
@@ -152,13 +154,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.form-container {
-    display: flex;
-    align-items: center;
-    padding-top: 40px;
-    padding-bottom: 40px;
-}
-
 .form-floating {
     > .form-select {
         padding-left: 1.3rem;
@@ -181,9 +176,9 @@ export default {
 
 .form {
     width: 100%;
-    max-width: 330px;
-    padding: 15px;
+    max-width: 480px;
+    padding: var(--space-4);
     margin: auto;
-    text-align: center;
+    text-align: left;
 }
 </style>

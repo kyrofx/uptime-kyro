@@ -405,7 +405,7 @@
                     </div>
 
                     <div v-else>
-                        <font-awesome-icon icon="question-circle" style="color: #efefef" />
+                        <font-awesome-icon icon="question-circle" class="kn-muted" />
                     </div>
                 </template>
             </div>
@@ -1511,12 +1511,21 @@ export default {
 }
 
 h1 {
-    font-size: 30px;
+    font: var(--text-h1);
+    letter-spacing: -0.03em;
+    padding-bottom: var(--space-4);
+    border-bottom: var(--stroke-strong) solid var(--text);
 
     img {
         vertical-align: middle;
-        height: 60px;
-        width: 60px;
+        height: 40px;
+        width: 40px;
+        object-fit: contain;
+
+        &[src$="/icon.svg"] {
+            height: 16px;
+            width: 16px;
+        }
     }
 }
 
@@ -1576,7 +1585,7 @@ footer {
 .title-flex {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-2);
 }
 
 .logo-wrapper {
@@ -1692,7 +1701,7 @@ footer {
 }
 
 .dark .shadow-box {
-    background-color: #0d1117;
+    background-color: var(--bg-raised);
 }
 
 .status-maintenance {
@@ -1702,7 +1711,7 @@ footer {
 
 .mobile {
     h1 {
-        font-size: 22px;
+        font: var(--text-h2);
     }
 
     .overall-status {
@@ -1741,7 +1750,7 @@ footer {
             outline: none;
 
             &::placeholder {
-                color: #1d2634;
+                color: var(--text-subtle);
             }
         }
     }
@@ -1758,8 +1767,7 @@ footer {
 }
 
 .past-incidents-title {
-    font-size: 26px;
-    font-weight: normal;
+    font: var(--text-h2);
 }
 
 .past-incidents-section {

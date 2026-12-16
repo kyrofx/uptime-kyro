@@ -796,7 +796,7 @@ export default {
     .dropdown-menu {
         min-width: 140px;
         padding: 4px 0;
-        border-radius: 8px;
+        border-radius: var(--radius-lg);
         box-shadow: none;
 
         .dark & {
@@ -946,7 +946,7 @@ export default {
 .skeleton-row {
     height: 48px;
     margin-bottom: 8px;
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     background: linear-gradient(90deg, rgba(128, 128, 128, 0.08), rgba(128, 128, 128, 0.18), rgba(128, 128, 128, 0.08));
     background-size: 200% 100%;
     animation: skeleton-shimmer 1.2s ease-in-out infinite;

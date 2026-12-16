@@ -1,9 +1,9 @@
 <template>
-    <div v-if="show" class="form-container">
-        <form @submit.prevent="submit">
-            <div>
-                <object width="64" height="64" data="/icon.svg" />
-                <div style="font-size: 28px; font-weight: bold; margin-top: 5px">Uptime Kuma</div>
+    <div v-if="show" class="kn-auth">
+        <form class="kn-auth-panel" @submit.prevent="submit">
+            <div class="kn-brand">
+                <BrandMark />
+                {{ $t("Status") }}
             </div>
 
             <div v-if="info.runningSetup" class="mt-5">
@@ -11,7 +11,7 @@
                     <div class="d-flex align-items-center">
                         <strong>{{ $t("settingUpDatabaseMSG") }}</strong>
                         <div class="ms-3 pt-1">
-                            <div class="spinner-border" role="status" aria-hidden="true"></div>
+                            <div class="kn-skeleton" role="status" aria-busy="true"></div>
                         </div>
                     </div>
                 </div>
@@ -167,7 +167,7 @@
                     </div>
                 </template>
 
-                <button class="btn btn-primary mt-4 short" type="submit" :disabled="disabledButton">
+                <button class="kn-btn kn-btn-lg kn-btn-primary mt-4 short" type="submit" :disabled="disabledButton">
                     {{ $t("Next") }}
                 </button>
             </template>
@@ -176,12 +176,14 @@
 </template>
 
 <script>
+import BrandMark from "../components/BrandMark.vue";
 import axios from "axios";
 import { useToast } from "vue-toastification";
 import { sleep } from "../util.ts";
 const toast = useToast();
 
 export default {
+    components: { BrandMark },
     data() {
         return {
             show: false,
@@ -265,14 +267,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.form-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-top: 40px;
-    padding-bottom: 40px;
-}
-
 .btn-group {
     label {
         width: 200px;
@@ -316,7 +310,7 @@ export default {
 
 form {
     max-width: 800px;
-    text-align: center;
+    text-align: left;
     display: flex;
     justify-content: center;
     flex-direction: column;

@@ -205,7 +205,7 @@
             </div>
 
             <!-- Stats -->
-            <div class="shadow-box big-padding text-center stats">
+            <div class="shadow-box big-padding stats">
                 <div class="row">
                     <div
                         v-if="monitor.type !== 'group'"
@@ -979,8 +979,8 @@ export default {
 }
 
 .shadow-box {
-    padding: 20px;
-    margin-top: 25px;
+    padding: var(--space-4);
+    margin-top: var(--space-6);
 }
 
 .word {
@@ -1002,21 +1002,34 @@ table {
 }
 
 .stats {
-    padding: 10px;
+    padding: var(--space-4);
+
+    h4 {
+        font: var(--text-label);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+
+    .num {
+        font: var(--text-h2);
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+    }
 
     .col {
-        margin: 20px 0;
+        margin: var(--space-2) 0;
     }
 }
 
 @media (max-width: 550px) {
     .stats {
         .col {
-            margin: 10px 0 !important;
+            margin: var(--space-2) 0 !important;
         }
 
         h4 {
-            font-size: 1.1rem;
+            font: var(--text-label);
         }
     }
 }

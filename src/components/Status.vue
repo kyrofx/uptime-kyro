@@ -1,5 +1,5 @@
 <template>
-    <span class="badge rounded-pill" :class="'bg-' + color">{{ text }}</span>
+    <span class="kn-status" :class="'kn-status-' + color">{{ text }}</span>
 </template>
 
 <script>
@@ -19,7 +19,7 @@ export default {
             }
 
             if (this.status === 1) {
-                return "primary";
+                return "success";
             }
 
             if (this.status === 2) {
@@ -27,10 +27,10 @@ export default {
             }
 
             if (this.status === 3) {
-                return "maintenance";
+                return "info";
             }
 
-            return "secondary";
+            return "off";
         },
 
         text() {

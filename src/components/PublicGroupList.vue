@@ -302,9 +302,9 @@ export default {
          */
         certExpiryColor(monitor) {
             if (monitor?.element?.validCert && monitor.element.certExpiryDaysRemaining > 7) {
-                return "#059669";
+                return "var(--success)";
             }
-            return "#DC2626";
+            return "var(--danger)";
         },
 
         /**

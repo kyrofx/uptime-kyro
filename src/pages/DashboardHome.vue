@@ -1,52 +1,30 @@
 <template>
     <transition ref="tableContainer" name="slide-fade" appear>
         <div v-if="$route.name === 'DashboardHome'">
-            <h1 class="mb-3">
-                {{ $t("Quick Stats") }}
-            </h1>
-
-            <div class="shadow-box big-padding text-center mb-3">
-                <div class="row">
-                    <div class="col">
-                        <h3>{{ $t("Up") }}</h3>
-                        <span class="num" :class="$root.stats.up === 0 && 'text-secondary'">
-                            {{ $root.stats.up }}
-                        </span>
-                    </div>
-                    <div class="col">
-                        <h3>{{ $t("Down") }}</h3>
-                        <span class="num" :class="$root.stats.down > 0 ? 'text-danger' : 'text-secondary'">
-                            {{ $root.stats.down }}
-                        </span>
-                    </div>
-                    <div class="col">
-                        <h3>{{ $t("Maintenance") }}</h3>
-                        <span class="num" :class="$root.stats.maintenance > 0 ? 'text-maintenance' : 'text-secondary'">
-                            {{ $root.stats.maintenance }}
-                        </span>
-                    </div>
-                    <div class="col">
-                        <h3>{{ $t("Unknown") }}</h3>
-                        <span class="num text-secondary">{{ $root.stats.unknown }}</span>
-                    </div>
-                    <div class="col">
-                        <h3>{{ $t("pauseDashboardHome") }}</h3>
-                        <span class="num text-secondary">{{ $root.stats.pause }}</span>
-                    </div>
+            <h1 class="kn-h1">{{ $t("Dashboard") }}</h1>
+            <div class="kn-stats">
+                <div
+                    v-for="(label, key) in { up: 'Up', down: 'Down', maintenance: 'Maintenance', unknown: 'Unknown' }"
+                    :key="key"
+                    class="kn-stat"
+                >
+                    <span class="kn-label">{{ $t(label) }}</span>
+                    <span class="kn-stat-value">{{ $root.stats[key] }}</span>
                 </div>
             </div>
+            <p class="kn-data kn-muted mt-2 mb-4">{{ $t("pauseDashboardHome") }} · {{ $root.stats.pause }}</p>
 
             <div class="shadow-box table-shadow-box table-wrapper">
                 <div class="mb-3 text-end">
                     <button
-                        class="btn btn-sm btn-outline-danger"
+                        class="kn-btn kn-btn-sm kn-btn-danger"
                         :disabled="clearingAllEvents"
                         @click="clearAllEventsDialog"
                     >
                         {{ $t("Clear All Events") }}
                     </button>
                 </div>
-                <table class="table table-borderless table-hover">
+                <table class="kn-table">
                     <thead>
                         <tr>
                             <th v-if="showGroupColumn">{{ $t("Group Name") }}</th>
@@ -308,15 +286,29 @@ export default {
 <style lang="scss" scoped>
 @import "../assets/vars";
 
-.num {
-    font-size: 30px;
-    color: $primary;
-    font-weight: 600;
-    display: block;
+.kn-stats {
+    @media (min-width: 641px) and (max-width: 1200px) {
+        grid-auto-flow: row;
+        grid-template-columns: 1fr 1fr;
+
+        .kn-stat:nth-child(3) {
+            border-left: 0;
+        }
+
+        .kn-stat:nth-child(n + 3) {
+            border-top: var(--stroke) solid var(--border);
+        }
+    }
+}
+
+.kn-table td {
+    padding-block: var(--space-2);
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .shadow-box {
-    padding: 20px;
+    padding: var(--space-4);
 }
 
 table {
@@ -327,7 +319,7 @@ table {
     }
 
     @media (max-width: 550px) {
-        table-layout: fixed;
+        table-layout: auto;
         overflow-wrap: break-word;
     }
 }
